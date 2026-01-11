@@ -50,6 +50,20 @@ body::after {
     padding-right: 8vw;
 }
 
+/* HERO INITIAL STATE (for GSAP intro) */
+.hero-eyebrow,
+.hero-title,
+.hero-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-media img {
+    opacity: 0;
+    transform: translateY(40px) scale(1.03);
+}
+
+/* Hero layout */
 .hero {
     height: 100vh;
     position: relative;
@@ -83,11 +97,11 @@ body::after {
     will-change: transform, opacity;
 }
 
+/* Text styling (NO opacity here) */
 .hero-eyebrow {
     font-size: 0.9rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    opacity: 0.6;
     margin-bottom: 1rem;
 }
 
@@ -100,9 +114,9 @@ body::after {
 .hero-subtitle {
     font-size: 1.1rem;
     max-width: 500px;
-    opacity: 0.75;
 }
 
+/* Image overlay */
 .hero-media::after {
     content: "";
     position: absolute;

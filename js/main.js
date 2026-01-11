@@ -12,28 +12,59 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// Hero text animations
-gsap.from(".hero-eyebrow", {
-    opacity: 0,
-    y: 20,
-    duration: 1,
-    ease: "power2.out",
-});
+// HERO INTRO (first load)
+const heroIntro = gsap.timeline();
 
-gsap.from(".hero-title", {
-    opacity: 0,
-    y: 30,
-    duration: 1.2,
-    delay: 0.2,
-    ease: "power2.out",
-});
+heroIntro
+    .to(".hero-eyebrow", {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+    })
+    .to(
+        ".hero-title",
+        {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out",
+        },
+        "-=0.4"
+    )
+    .to(
+        ".hero-subtitle",
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+        },
+        "-=0.4"
+    )
+    .to(
+        ".hero-media img",
+        {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1.2,
+            ease: "power3.out",
+        },
+        "-=0.6"
+    );
 
-gsap.from(".hero-subtitle", {
-    opacity: 0,
-    y: 20,
-    duration: 1,
-    delay: 0.4,
-    ease: "power2.out",
+// Hero image slide on scroll
+gsap.to(".hero-media", {
+    x: "100%",
+    opacity: 0.6,
+    ease: "none",
+    scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+    },
 });
 
 // Hero exit animation
@@ -47,28 +78,6 @@ gsap.to(".hero-content", {
         end: "bottom+=200 top",
         scrub: true,
     },
-});
-
-// Hero image animation
-gsap.to(".hero-media", {
-    x: "100%",
-    opacity: 0.6,
-    ease: "none",
-    scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-    },
-});
-
-gsap.from(".hero-media img", {
-    opacity: 0,
-    y: 40,
-    scale: 1.03,
-    duration: 1.4,
-    delay: 0.3,
-    ease: "power3.out",
 });
 
 // Horizontal scroll animation
