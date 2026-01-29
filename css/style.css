@@ -342,4 +342,94 @@ body::after {
     .flipped .section-content {
         flex-direction: column;
     }
+
+    /* Mobile Hero */
+    .hero-media {
+        left: auto;
+        right: 0;
+        width: 60vw;
+        height: 60vh;
+        top: 60%;
+    }
+    
+    .hero-content {
+        max-width: 90%;
+        left: 5vw;
+        margin-top: -10vh;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    /* Mobile Horizontal Logic */
+    /* We keep the horizontal structure but ensure text fits */
+    .panel-text {
+        bottom: 12vh;
+        left: 5vw;
+        max-width: 80%;
+    }
+
+    .panel-text h2 {
+        font-size: 1.8rem;
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Stack Hero completely on phone */
+    .hero-media {
+        position: absolute;
+        width: 100vw;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 0;
+    }
+
+    .hero-media::after {
+        background: linear-gradient(
+            to top,
+            rgba(14, 14, 14, 1) 10%,
+            rgba(14, 14, 14, 0.4) 50%,
+            rgba(14, 14, 14, 0.2) 100%
+        );
+    }
+    
+    .hero-content {
+        position: absolute;
+        top: auto;
+        bottom: 15vh;
+        transform: none;
+        margin-top: 0;
+        z-index: 2;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem; 
+        margin-bottom: 1rem;
+    }
+
+    /* Stacking sections */
+    .section-content {
+        padding: 0 5vw;
+    }
+    
+    .image-content {
+        height: 300px;
+    }
+
+    /* Horizontal Section Mobile */
+    /* Sometimes horizontal scroll is annoying on mobile, but let's keep it for the vibe, just resize text */
+    .panel-text {
+        bottom: 20vh;
+    }
 }
