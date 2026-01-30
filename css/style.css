@@ -25,12 +25,10 @@ body::after {
     pointer-events: none;
     z-index: 999;
 
-    background: repeating-radial-gradient(
-        circle at 0 0,
-        rgba(255, 255, 255, 0.04),
-        rgba(0, 0, 0, 0.04) 1px,
-        transparent 2px
-    );
+    background: repeating-radial-gradient(circle at 0 0,
+            rgba(255, 255, 255, 0.04),
+            rgba(0, 0, 0, 0.04) 1px,
+            transparent 2px);
 
     opacity: 0.05;
 }
@@ -173,12 +171,10 @@ body::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.45) 0%,
-        rgba(0, 0, 0, 0.15) 30%,
-        rgba(0, 0, 0, 0) 60%
-    );
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0.15) 30%,
+            rgba(0, 0, 0, 0) 60%);
     pointer-events: none;
 }
 
@@ -194,11 +190,9 @@ body::after {
     left: 0;
     right: 0;
     height: 80px;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.4),
-        rgba(0, 0, 0, 0)
-    );
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0));
     pointer-events: none;
 }
 
@@ -333,88 +327,51 @@ body::after {
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+/* Tablet & Mobile (Stack Layout) */
+@media (max-width: 1024px) {
     .section-content {
         flex-direction: column;
         gap: 40px;
     }
+
     .section-content.reverse,
     .flipped .section-content {
         flex-direction: column;
     }
 
-    /* Mobile Hero */
-    .hero-media {
-        left: auto;
-        right: 0;
-        width: 60vw;
-        height: 60vh;
-        top: 60%;
-    }
-    
-    .hero-content {
-        max-width: 90%;
-        left: 5vw;
-        margin-top: -10vh;
-    }
-
-    .hero-title {
-        font-size: 3rem;
-    }
-
-    /* Mobile Horizontal Logic */
-    /* We keep the horizontal structure but ensure text fits */
-    .panel-text {
-        bottom: 12vh;
-        left: 5vw;
-        max-width: 80%;
-    }
-
-    .panel-text h2 {
-        font-size: 1.8rem;
-    }
-
-    .section {
-        padding: 80px 0;
-    }
-}
-
-@media (max-width: 600px) {
-    /* Stack Hero completely on phone */
+    /* Stack Hero (Image Background style) */
     .hero-media {
         position: absolute;
         width: 100vw;
+        height: 100%;
         left: 0;
         right: 0;
         top: 0;
-        height: 100vh;
+        transform: none;
+        /* Reset transform */
         z-index: 0;
     }
 
     .hero-media::after {
-        background: linear-gradient(
-            to top,
-            rgba(14, 14, 14, 1) 10%,
-            rgba(14, 14, 14, 0.4) 50%,
-            rgba(14, 14, 14, 0.2) 100%
-        );
+        background: linear-gradient(to top,
+                rgba(14, 14, 14, 1) 15%,
+                rgba(14, 14, 14, 0.5) 50%,
+                rgba(14, 14, 14, 0.2) 100%);
     }
-    
+
     .hero-content {
         position: absolute;
         top: auto;
-        bottom: 15vh;
+        bottom: 12vh;
+        left: 8vw;
+        max-width: 84vw;
         transform: none;
         margin-top: 0;
         z-index: 2;
     }
 
-    .hero-eyebrow {
-        margin-bottom: 0.5rem;
-    }
-
     .hero-title {
-        font-size: 2.5rem; 
+        font-size: clamp(2.5rem, 5vw, 4rem);
         margin-bottom: 1rem;
     }
 
@@ -422,14 +379,39 @@ body::after {
     .section-content {
         padding: 0 5vw;
     }
-    
+
     .image-content {
-        height: 300px;
+        height: 350px;
     }
 
-    /* Horizontal Section Mobile */
-    /* Sometimes horizontal scroll is annoying on mobile, but let's keep it for the vibe, just resize text */
+    .section {
+        padding: 100px 0;
+    }
+
+    /* Horizontal Section Mobile adjustments */
     .panel-text {
-        bottom: 20vh;
+        bottom: 15vh;
+        left: 6vw;
+        max-width: 80%;
+    }
+
+    .panel-text h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Extra Small Devices (e.g. older iPhones, SE) */
+@media (max-width: 375px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .panel-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding-left: 5vw;
+        padding-right: 5vw;
     }
 }

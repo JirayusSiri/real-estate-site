@@ -56,8 +56,8 @@ heroIntro
 
 // Hero animations via matchMedia
 ScrollTrigger.matchMedia({
-    // Desktop only
-    "(min-width: 601px)": function () {
+    // Desktop only (Large screens)
+    "(min-width: 1025px)": function () {
         // Hero image slide on scroll
         gsap.to(".hero-media", {
             x: "100%",
@@ -85,9 +85,9 @@ ScrollTrigger.matchMedia({
         });
     },
 
-    // Mobile only
-    "(max-width: 600px)": function () {
-        // Simple fade out for mobile hero
+    // Tablet & Mobile
+    "(max-width: 1024px)": function () {
+        // Simple fade out for stack layout
         gsap.to(".hero-media", {
             opacity: 0,
             ease: "none",
@@ -106,7 +106,7 @@ ScrollTrigger.matchMedia({
             scrollTrigger: {
                 trigger: ".hero",
                 start: "top top",
-                end: "cetenr top",
+                end: "center top",
                 scrub: true
             }
         });
